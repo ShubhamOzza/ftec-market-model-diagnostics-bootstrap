@@ -4,5 +4,15 @@ __pycache__/
 .RData
 .Rproj.user/
 .ipynb_checkpoints/
+.pytest_cache/
 .DS_Store
 *.log.tmp
+~$*
+
+# local only, not part of the repo
+_archive_old_version/
+LinkedIn_*
+reports/.cache.pkl
+
+# Yahoo and Ken French files are downloaded by src/mmdiag/data.py, not redistributed
+data/

@@ -98,6 +98,12 @@ claims:
     text: the median adjusted R-squared is higher under the three-factor model than under the market model
     blind: false               # the R run printed both
 
+# ---------------- added after the results (not pre-registered) ----------------
+post_hoc:
+  # The proposal expected the 2020 crash to dominate the stability test. This reruns the Chow test with the crash
+  # months left out of 2016-2020, to see whether the beta changes survive without them.
+  crash_months: {start: 2020-02, end: 2020-04}
+
 checks:
   r_crosscheck_tolerance: 1.0e-4
 

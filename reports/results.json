@@ -1,0 +1,1425 @@
+{
+ "snapshot": {
+  "main": {
+   "source": "Yahoo Finance via yfinance (monthly bars, prices adjusted for splits and dividends)",
+   "retrieved_utc": "2026-12-30T12:31:29+00:00",
+   "french_ff3": "This file was created using the 202610 CRSP database.",
+   "first_price_month": "2020-12",
+   "last_price_month": "2025-12"
+  },
+  "earlier": {
+   "source": "Yahoo Finance via yfinance (monthly bars, prices adjusted for splits and dividends)",
+   "retrieved_utc": "2026-12-30T12:31:31+00:00",
+   "french_ff3": "This file was created using the 202610 CRSP database.",
+   "first_price_month": "2015-12",
+   "last_price_month": "2020-12"
+  }
+ },
+ "profile": {
+  "main": {
+   "n_months": 60,
+   "first_month": "2021-01",
+   "last_month": "2025-12",
+   "n_assets": 20,
+   "n_missing": 0,
+   "largest_abs_return": 0.27059597129750057,
+   "largest_abs_return_asset": "AMZN",
+   "mean_rf_annual": 0.031079999999999997,
+   "mean_dividend_gap_monthly": 0.001239690533593509
+  },
+  "earlier": {
+   "n_months": 60,
+   "first_month": "2016-01",
+   "last_month": "2020-12",
+   "n_assets": 20,
+   "n_missing": 0,
+   "largest_abs_return": 0.3081969970530185,
+   "largest_abs_return_asset": "O",
+   "mean_rf_annual": 0.01072,
+   "mean_dividend_gap_monthly": 0.0016807251129130933
+  }
+ },
+ "r_crosscheck": {
+  "n_months": 59,
+  "max_alpha": 1.1102230246251565e-16,
+  "max_beta": 4.218847493575595e-15,
+  "max_r2": 7.771561172376096e-16,
+  "max_bp_stat": 4.902843135368151e-06,
+  "max_bp_p": 4.9630327021987775e-06,
+  "max_dw_stat": 4.766605379069588e-06,
+  "max_dw_p": 0.009699999999999986,
+  "max_ff3_coef": 4.440892098500626e-15,
+  "max_anova_F": 5.684341886080802e-14,
+  "passes_exact": true,
+  "anova_F_passes": true,
+  "dw_p_max_diff": 0.009699999999999986,
+  "tolerance": 0.0001,
+  "r_bp_rejections": 3,
+  "r_dw_rejections": 3
+ },
+ "market_model": {
+  "beta_min": 0.32654528358819124,
+  "beta_min_asset": "VZ",
+  "beta_max": 1.4213922938448373,
+  "beta_max_asset": "PLD",
+  "r2_min": 0.04523982253080628,
+  "r2_min_asset": "UNH",
+  "r2_max": 0.9999996705515628,
+  "r2_max_asset": "VFIAX",
+  "r2_median": 0.362764124639468,
+  "adj_r2_median": 0.35177729920221745,
+  "n_F_significant": 18,
+  "F_not_significant": [
+   "XOM",
+   "UNH"
+  ],
+  "F_equals_t_squared": true,
+  "n_alpha_significant": 1,
+  "dividend_shift_median": 0.0010779282015298025,
+  "by_asset": {
+   "AAPL": {
+    "alpha": 0.0017573852440651632,
+    "beta": 1.0951443973479886,
+    "r2": 0.4522532681906883,
+    "F": 47.888354291800084,
+    "F_p": 3.991177863206397e-09,
+    "adj_r2": 0.44280935902156227
+   },
+   "MSFT": {
+    "alpha": 0.0027355933758527167,
+    "beta": 1.0778288052073859,
+    "r2": 0.5285295900858927,
+    "F": 65.01938526866716,
+    "F_p": 4.794660074069166e-11,
+    "adj_r2": 0.5204007899149599
+   },
+   "GOOGL": {
+    "alpha": 0.01178930394156542,
+    "beta": 1.0816271279723053,
+    "r2": 0.33790777433876956,
+    "F": 29.601089020605084,
+    "F_p": 1.1152775038449966e-06,
+    "adj_r2": 0.3264923911377139
+   },
+   "AMZN": {
+    "alpha": -0.006024856101906803,
+    "beta": 1.3645797286532633,
+    "r2": 0.44197949424405125,
+    "F": 45.938832716241436,
+    "F_p": 6.914993637608094e-09,
+    "adj_r2": 0.4323584510413625
+   },
+   "JPM": {
+    "alpha": 0.007266807929985781,
+    "beta": 1.0665684537271622,
+    "r2": 0.4527846765586597,
+    "F": 47.99118393697068,
+    "F_p": 3.8782737564138034e-09,
+    "adj_r2": 0.44334992960277464
+   },
+   "BAC": {
+    "alpha": 5.5369040072436246e-05,
+    "beta": 1.2956033850825244,
+    "r2": 0.49691783599402856,
+    "F": 57.28931882250462,
+    "F_p": 3.2410736922678315e-10,
+    "adj_r2": 0.4882440055801325
+   },
+   "XOM": {
+    "alpha": 0.01788333833595245,
+    "beta": 0.3914211408229892,
+    "r2": 0.04733446250133158,
+    "F": 2.881807640786071,
+    "F_p": 0.09494551856809043,
+    "adj_r2": 0.030909194613423563
+   },
+   "CVX": {
+    "alpha": 0.0069312928143122204,
+    "beta": 0.7182864444773737,
+    "r2": 0.15715996430876017,
+    "F": 10.814956034251933,
+    "F_p": 0.001714244456114305,
+    "adj_r2": 0.1426282395554629
+   },
+   "JNJ": {
+    "alpha": 0.00213994690244302,
+    "beta": 0.341997073499524,
+    "r2": 0.0998082273609054,
+    "F": 6.430715501832734,
+    "F_p": 0.013932565381118568,
+    "adj_r2": 0.08428767955678318
+   },
+   "UNH": {
+    "alpha": -0.0024651214702202154,
+    "beta": 0.43117488870128606,
+    "r2": 0.04523982253080628,
+    "F": 2.7482395775471344,
+    "F_p": 0.10276124587686865,
+    "adj_r2": 0.02877844016064779
+   },
+   "PG": {
+    "alpha": -0.002544031387149606,
+    "beta": 0.39128701029998947,
+    "r2": 0.11327184632120879,
+    "F": 7.408997965581619,
+    "F_p": 0.008555548376311308,
+    "adj_r2": 0.09798342987847108
+   },
+   "KO": {
+    "alpha": 0.0013834985528582717,
+    "beta": 0.3902114203762883,
+    "r2": 0.12095310435352612,
+    "F": 7.980552672727768,
+    "F_p": 0.006472900547704165,
+    "adj_r2": 0.10579712339410419
+   },
+   "HON": {
+    "alpha": -0.008796812682545981,
+    "beta": 0.9553569369515589,
+    "r2": 0.46886594911223545,
+    "F": 51.20030433570553,
+    "F_p": 1.6065480958964281e-09,
+    "adj_r2": 0.45970846547623956
+   },
+   "NEE": {
+    "alpha": -0.004334459252075269,
+    "beta": 0.7443635281126486,
+    "r2": 0.19683570214609933,
+    "F": 14.214365298581125,
+    "F_p": 0.00038445991612213266,
+    "adj_r2": 0.18298804183827355
+   },
+   "DUK": {
+    "alpha": 0.001200455694165374,
+    "beta": 0.500706291415457,
+    "r2": 0.19254160002033163,
+    "F": 13.830325873704984,
+    "F_p": 0.0004530713105003626,
+    "adj_r2": 0.17861990346895806
+   },
+   "O": {
+    "alpha": -0.005714424577433598,
+    "beta": 0.8059741876193534,
+    "r2": 0.38762047494016644,
+    "F": 36.71250691200528,
+    "F_p": 1.0888377917689443e-07,
+    "adj_r2": 0.377062207266721
+   },
+   "PLD": {
+    "alpha": -0.006089618165015494,
+    "beta": 1.4213922938448373,
+    "r2": 0.5134973353535092,
+    "F": 61.218257606347855,
+    "F_p": 1.2076523400244467e-10,
+    "adj_r2": 0.5051093583768457
+   },
+   "VFIAX": {
+    "alpha": -3.819360057157311e-05,
+    "beta": 1.0001175450156718,
+    "r2": 0.9999996705515628,
+    "F": 176051771.1892598,
+    "F_p": 1.0819080929042746e-189,
+    "adj_r2": 0.9999996648714173
+   },
+   "FCNTX": {
+    "alpha": 0.0006714798963711709,
+    "beta": 1.0388310208015166,
+    "r2": 0.8862113744058943,
+    "F": 451.7170274899991,
+    "F_p": 4.6830370211801704e-29,
+    "adj_r2": 0.8842495015508235
+   },
+   "VZ": {
+    "alpha": -0.005361927660068778,
+    "beta": 0.32654528358819124,
+    "r2": 0.06677697381116572,
+    "F": 4.150202440744225,
+    "F_p": 0.04620142429051337,
+    "adj_r2": 0.05068692163549626
+   }
+  }
+ },
+ "diagnostics": {
+  "bp": {
+   "n": 20,
+   "n_reject": 3,
+   "rejected": [
+    "MSFT",
+    "AMZN",
+    "O"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.07548367378849634
+  },
+  "white": {
+   "n": 20,
+   "n_reject": 2,
+   "rejected": [
+    "AMZN",
+    "O"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.2641604750561501
+  },
+  "dw": {
+   "n": 20,
+   "n_reject": 2,
+   "rejected": [
+    "AAPL",
+    "O"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.2641604750561501
+  },
+  "bg": {
+   "n": 20,
+   "n_reject": 0,
+   "rejected": [],
+   "expected": 1.0,
+   "binomial_p": 1.0
+  },
+  "jb": {
+   "n": 20,
+   "n_reject": 6,
+   "rejected": [
+    "BAC",
+    "XOM",
+    "UNH",
+    "HON",
+    "PLD",
+    "VFIAX"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.0003292943245282766
+  },
+  "reset": {
+   "n": 20,
+   "n_reject": 2,
+   "rejected": [
+    "GOOGL",
+    "HON"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.2641604750561501
+  },
+  "median_lag1_corr": -0.020653815872210407,
+  "max_kurtosis_asset": "VFIAX",
+  "max_kurtosis": 3.295820073172602,
+  "by_asset": {
+   "AAPL": {
+    "resid_skew": -0.20354549375576778,
+    "resid_excess_kurtosis": -0.3071086341356244,
+    "jb_p": 0.722492325214678,
+    "bp_p": 0.06538814259082099,
+    "white_p": 0.146952855062166
+   },
+   "MSFT": {
+    "resid_skew": 0.49843927303106544,
+    "resid_excess_kurtosis": 0.044440960073367286,
+    "jb_p": 0.28803384362484463,
+    "bp_p": 0.04447922946186813,
+    "white_p": 0.1310343111885935
+   },
+   "GOOGL": {
+    "resid_skew": 0.10522194702152819,
+    "resid_excess_kurtosis": -0.31894327615249285,
+    "jb_p": 0.833172723283793,
+    "bp_p": 0.6919414978311431,
+    "white_p": 0.7847843129098427
+   },
+   "AMZN": {
+    "resid_skew": -0.0902406286692212,
+    "resid_excess_kurtosis": 0.560798951033004,
+    "jb_p": 0.6480184021439932,
+    "bp_p": 0.02207699190748988,
+    "white_p": 0.003425215600873047
+   },
+   "JPM": {
+    "resid_skew": -0.06558375773378909,
+    "resid_excess_kurtosis": 0.14172761331843553,
+    "jb_p": 0.9544552292279067,
+    "bp_p": 0.1191153767797726,
+    "white_p": 0.2966671779630608
+   },
+   "BAC": {
+    "resid_skew": -0.5791551546915004,
+    "resid_excess_kurtosis": 1.8613404178155903,
+    "jb_p": 0.00245939804835584,
+    "bp_p": 0.43163202827751446,
+    "white_p": 0.6642055924937041
+   },
+   "XOM": {
+    "resid_skew": 0.9653044294518076,
+    "resid_excess_kurtosis": 1.8198462998347624,
+    "jb_p": 0.00015090442004890185,
+    "bp_p": 0.6499153961825588,
+    "white_p": 0.6110268146055915
+   },
+   "CVX": {
+    "resid_skew": 0.25539204888374534,
+    "resid_excess_kurtosis": 0.536668899098339,
+    "jb_p": 0.5035146971700721,
+    "bp_p": 0.6434942251538764,
+    "white_p": 0.6862690229125397
+   },
+   "JNJ": {
+    "resid_skew": 0.1788476755819666,
+    "resid_excess_kurtosis": -0.5814495883976329,
+    "jb_p": 0.5584797130557908,
+    "bp_p": 0.6916361931285271,
+    "white_p": 0.5928868049076588
+   },
+   "UNH": {
+    "resid_skew": -0.6426628876818586,
+    "resid_excess_kurtosis": 2.3126215706591946,
+    "jb_p": 0.00015840569952751165,
+    "bp_p": 0.4238790156050546,
+    "white_p": 0.7074441540167352
+   },
+   "PG": {
+    "resid_skew": 0.25818493043949403,
+    "resid_excess_kurtosis": -0.4778009470414002,
+    "jb_p": 0.5386633569994317,
+    "bp_p": 0.29806402511365315,
+    "white_p": 0.4680994595606933
+   },
+   "KO": {
+    "resid_skew": 0.15582074045281724,
+    "resid_excess_kurtosis": 0.4448195089129081,
+    "jb_p": 0.6916114218750793,
+    "bp_p": 0.3188618356381048,
+    "white_p": 0.4739674848899499
+   },
+   "HON": {
+    "resid_skew": 0.5964093220128887,
+    "resid_excess_kurtosis": 1.1391320053663403,
+    "jb_p": 0.03335500129547041,
+    "bp_p": 0.18676440278799755,
+    "white_p": 0.054401969951207316
+   },
+   "NEE": {
+    "resid_skew": -0.11640734726440727,
+    "resid_excess_kurtosis": -0.2773420016567356,
+    "jb_p": 0.8488255550730076,
+    "bp_p": 0.942308139765494,
+    "white_p": 0.8882764036239831
+   },
+   "DUK": {
+    "resid_skew": -0.032713191306611676,
+    "resid_excess_kurtosis": -0.25439867192753507,
+    "jb_p": 0.9173656688222205,
+    "bp_p": 0.6855736328993443,
+    "white_p": 0.9185505806761481
+   },
+   "O": {
+    "resid_skew": 0.22457585541279962,
+    "resid_excess_kurtosis": -0.9511448029728049,
+    "jb_p": 0.2508206544244858,
+    "bp_p": 0.0387785289935514,
+    "white_p": 0.0012459725740552074
+   },
+   "PLD": {
+    "resid_skew": -0.5826960653083786,
+    "resid_excess_kurtosis": 1.2558041434309253,
+    "jb_p": 0.02550250539264239,
+    "bp_p": 0.35670946676940696,
+    "white_p": 0.605346169457815
+   },
+   "VFIAX": {
+    "resid_skew": 0.1047781613668844,
+    "resid_excess_kurtosis": 3.295820073172602,
+    "jb_p": 1.2003111310440648e-06,
+    "bp_p": 0.6145576413507425,
+    "white_p": 0.8649680442588298
+   },
+   "FCNTX": {
+    "resid_skew": -0.17346922273668008,
+    "resid_excess_kurtosis": -0.36613705160122434,
+    "jb_p": 0.7275822107320088,
+    "bp_p": 0.2962381791220813,
+    "white_p": 0.40041714189770494
+   },
+   "VZ": {
+    "resid_skew": 0.36423523480350356,
+    "resid_excess_kurtosis": -0.04596267005579602,
+    "jb_p": 0.5137712044472682,
+    "bp_p": 0.4486358687265598,
+    "white_p": 0.7390308502468782
+   }
+  },
+  "n_assets_any_rejection": 11,
+  "expected_any_rejection_if_independent": 5.2981621875000044
+ },
+ "remedies": {
+  "median_beta_se_ratio_hc3": 1.0574644244815181,
+  "median_beta_se_ratio_nw": 0.9066511762747282,
+  "max_beta_se_ratio_hc3": 1.3478010332046844,
+  "max_beta_se_ratio_hc3_asset": "O",
+  "alpha_changed_hc3": [],
+  "alpha_changed_nw": [],
+  "n_alpha_changed": 0,
+  "newey_west_lags": 3
+ },
+ "bootstrap": {
+  "median_se_ratio": 1.00828691256572,
+  "min_se_ratio": 0.8618566118169998,
+  "min_se_ratio_asset": "AAPL",
+  "max_se_ratio": 1.2640706977498883,
+  "max_se_ratio_asset": "O",
+  "median_abs_home_minus_ols_beta": 0.03232789848859652,
+  "max_abs_home_minus_ols_beta": 0.11716249879285401,
+  "max_abs_home_minus_ols_asset": "VZ",
+  "median_mc_sd_over_se": 0.3213152601647288,
+  "theory_mc_sd_over_se": 0.31622776601683794,
+  "median_mc_sd_beta": 0.05099646910608664,
+  "n_home_outside_mc95": 1,
+  "home_outside_mc95": [
+   "VZ"
+  ]
+ },
+ "ff3": {
+  "adj_r2_median": 0.41440429807432394,
+  "n_size_significant": 7,
+  "n_value_significant": 15,
+  "by_asset": {
+   "AAPL": {
+    "alpha": 0.00602599554902572,
+    "beta": 0.9985824744893574,
+    "size": -0.013618858141381862,
+    "value": -0.35307724375771765,
+    "size_t": -0.05596241614953023,
+    "value_t": -2.148815386592691,
+    "adj_r2": 0.44801851363426637
+   },
+   "MSFT": {
+    "alpha": 0.005778711735299418,
+    "beta": 1.0239962964708957,
+    "size": -0.5249955786476308,
+    "value": -0.5894798573137876,
+    "size_t": -3.209347862853315,
+    "value_t": -5.337080258655229,
+    "adj_r2": 0.6990845195528181
+   },
+   "GOOGL": {
+    "alpha": 0.016242993724853574,
+    "beta": 1.010574563932922,
+    "size": -0.10126046759399575,
+    "value": -0.47406451694690427,
+    "size_t": -0.3414746944104898,
+    "value_t": -2.3677162982702233,
+    "adj_r2": 0.37222655849527453
+   },
+   "AMZN": {
+    "alpha": 0.004333128591026442,
+    "beta": 1.2081380937156596,
+    "size": 0.2516109055873802,
+    "value": -0.9279136786308262,
+    "size_t": 1.026285555189655,
+    "value_t": -5.605572181102651,
+    "adj_r2": 0.6473662553688359
+   },
+   "JPM": {
+    "alpha": 0.0027792763306138065,
+    "beta": 1.173140162400147,
+    "size": 0.1404499945878931,
+    "value": 0.7485896371125311,
+    "size_t": 0.7824164961702365,
+    "value_t": 6.176375609292483,
+    "adj_r2": 0.682985739273468
+   },
+   "BAC": {
+    "alpha": -0.005885394755460618,
+    "beta": 1.4233912701867224,
+    "size": 0.15164647040367302,
+    "value": 0.9681553020911797,
+    "size_t": 0.8631408899064654,
+    "value_t": 8.161463256003941,
+    "adj_r2": 0.7741402942263341
+   },
+   "XOM": {
+    "alpha": 0.007617300890020129,
+    "beta": 0.578123189664519,
+    "size": -0.23717149884126099,
+    "value": 1.121457123141231,
+    "size_t": -0.82698128054075,
+    "value_t": 5.791478807877642,
+    "adj_r2": 0.3719132646690313
+   },
+   "CVX": {
+    "alpha": -0.0020878411742172604,
+    "beta": 0.8785757395372571,
+    "size": -0.1588776105488986,
+    "value": 1.0742943638804776,
+    "size_t": -0.5865963915386512,
+    "value_t": 5.874536434114039,
+    "adj_r2": 0.44768060288294564
+   },
+   "JNJ": {
+    "alpha": -0.0019424487732227391,
+    "beta": 0.3912802085905809,
+    "size": -0.2341490276557561,
+    "value": 0.40451333594885974,
+    "size_t": -1.1851938536575148,
+    "value_t": 3.0325187361883574,
+    "adj_r2": 0.17676355412647005
+   },
+   "UNH": {
+    "alpha": -0.006165520091356577,
+    "beta": 0.4673453034800692,
+    "size": -0.029215923861669553,
+    "value": 0.5208215542626071,
+    "size_t": -0.07351094079922897,
+    "value_t": 1.9408631884310994,
+    "adj_r2": 0.04995024766791889
+   },
+   "PG": {
+    "alpha": -0.00812946874649774,
+    "beta": 0.46815279898487727,
+    "size": -0.7744356533528194,
+    "value": 0.215359272717153,
+    "size_t": -3.814270971647835,
+    "value_t": 1.5709537410268282,
+    "adj_r2": 0.24616586329823598
+   },
+   "KO": {
+    "alpha": -0.005349196852873951,
+    "beta": 0.48436297991042976,
+    "size": -0.7618367208929724,
+    "value": 0.3663808375361905,
+    "size_t": -4.089928977794574,
+    "value_t": 2.9131324602091575,
+    "adj_r2": 0.3187501355067631
+   },
+   "HON": {
+    "alpha": -0.013843792751645812,
+    "beta": 1.0394920939217935,
+    "size": -0.477550425577498,
+    "value": 0.41133514264432897,
+    "size_t": -2.493112052180084,
+    "value_t": 3.180475056810912,
+    "adj_r2": 0.5341250732524156
+   },
+   "NEE": {
+    "alpha": -0.0021088828256011086,
+    "beta": 0.6870245458516979,
+    "size": -0.014658755387183423,
+    "value": -0.15752203200289205,
+    "size_t": -0.047134314015701506,
+    "value_t": -0.750161921511693,
+    "adj_r2": 0.15072056799578148
+   },
+   "DUK": {
+    "alpha": -0.0033307209270252184,
+    "beta": 0.56065880317947,
+    "size": -0.37828159819992957,
+    "value": 0.3761835669837147,
+    "size_t": -1.9136253534148118,
+    "value_t": 2.8184811725030046,
+    "adj_r2": 0.2582250418972676
+   },
+   "O": {
+    "alpha": -0.008043951792679634,
+    "beta": 0.8260144693972624,
+    "size": -0.14689108177262422,
+    "value": 0.31312245621526236,
+    "size_t": -0.7170934841484833,
+    "value_t": 2.263957026920105,
+    "adj_r2": 0.38112799326570224
+   },
+   "PLD": {
+    "alpha": -0.0032263355503078343,
+    "beta": 1.341021498082365,
+    "size": 0.3003429934734335,
+    "value": 0.08964647276452559,
+    "size_t": 1.050010939331829,
+    "value_t": 0.46417649202607447,
+    "adj_r2": 0.4860099239733633
+   },
+   "VFIAX": {
+    "alpha": 0.00012048910418611426,
+    "beta": 0.9976166412406503,
+    "size": -0.13712889597176262,
+    "value": 0.018397434841982654,
+    "size_t": -9.430543610036173,
+    "value_t": 1.8738664629293467,
+    "adj_r2": 0.9947750834528458
+   },
+   "FCNTX": {
+    "alpha": 0.002361320667568152,
+    "beta": 1.017047698528773,
+    "size": -0.22465806407377523,
+    "value": -0.2321280659436391,
+    "size_t": -4.264815006552162,
+    "value_t": -6.526486670327107,
+    "adj_r2": 0.9436766835143309
+   },
+   "VZ": {
+    "alpha": -0.011629574554874168,
+    "beta": 0.4305913242985359,
+    "size": -0.6374712423932648,
+    "value": 0.36572698248195595,
+    "size_t": -2.7697695705132976,
+    "value_t": 2.353497068393881,
+    "adj_r2": 0.1800810782819522
+   }
+  }
+ },
+ "stability": {
+  "chow": {
+   "n": 20,
+   "n_reject": 4,
+   "rejected": [
+    "XOM",
+    "CVX",
+    "NEE",
+    "PLD"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.015901526019763565
+  },
+  "blume_slope": 0.48393565580267667,
+  "blume_intercept": 0.39619995490478394,
+  "blume_slope_se": 0.1830325846515288,
+  "blume_slope_lo": 0.09939846462599622,
+  "blume_slope_hi": 0.8684728469793571,
+  "beta_corr": 0.5288960369027912,
+  "mean_abs_beta_change": 0.2787466937126536,
+  "n_beta_closer_to_one": 11,
+  "mean_beta_1": 0.8797675644810938,
+  "mean_beta_2": 0.8219508481758657,
+  "by_asset": {
+   "AAPL": {
+    "beta_1": 1.2842260130756338,
+    "beta_2": 1.0951443973479886,
+    "p": 0.25280107693292014
+   },
+   "MSFT": {
+    "beta_1": 0.8244156778203793,
+    "beta_2": 1.0778288052073859,
+    "p": 0.14972437153277413
+   },
+   "GOOGL": {
+    "beta_1": 0.9908333014029673,
+    "beta_2": 1.0816271279723053,
+    "p": 0.5845664939205314
+   },
+   "AMZN": {
+    "beta_1": 1.1937156430333822,
+    "beta_2": 1.3645797286532633,
+    "p": 0.2448366640086588
+   },
+   "JPM": {
+    "beta_1": 1.2322302838019277,
+    "beta_2": 1.0665684537271622,
+    "p": 0.6166717663796273
+   },
+   "BAC": {
+    "beta_1": 1.5870859474644052,
+    "beta_2": 1.2956033850825244,
+    "p": 0.4827077133380128
+   },
+   "XOM": {
+    "beta_1": 1.3685227728444702,
+    "beta_2": 0.3914211408229892,
+    "p": 0.00016555576143979342
+   },
+   "CVX": {
+    "beta_1": 1.3329591560766088,
+    "beta_2": 0.7182864444773737,
+    "p": 0.049665918289809916
+   },
+   "JNJ": {
+    "beta_1": 0.7006650916155432,
+    "beta_2": 0.341997073499524,
+    "p": 0.11370865649961555
+   },
+   "UNH": {
+    "beta_1": 0.745953122526028,
+    "beta_2": 0.43117488870128606,
+    "p": 0.23387323773311988
+   },
+   "PG": {
+    "beta_1": 0.3819321483775977,
+    "beta_2": 0.39128701029998947,
+    "p": 0.46899401159117504
+   },
+   "KO": {
+    "beta_1": 0.5817418429039528,
+    "beta_2": 0.3902114203762883,
+    "p": 0.5434421313469622
+   },
+   "HON": {
+    "beta_1": 1.1294509960960495,
+    "beta_2": 0.9553569369515589,
+    "p": 0.12084349818727105
+   },
+   "NEE": {
+    "beta_1": 0.1622923740633716,
+    "beta_2": 0.7443635281126486,
+    "p": 0.015886799494992828
+   },
+   "DUK": {
+    "beta_1": 0.229582150712827,
+    "beta_2": 0.500706291415457,
+    "p": 0.3614956671480803
+   },
+   "O": {
+    "beta_1": 0.6397659596747642,
+    "beta_2": 0.8059741876193534,
+    "p": 0.6875768747451708
+   },
+   "PLD": {
+    "beta_1": 0.7999449917337236,
+    "beta_2": 1.4213922938448373,
+    "p": 0.016569821798506978
+   },
+   "VFIAX": {
+    "beta_1": 1.0026837005239913,
+    "beta_2": 1.0001175450156718,
+    "p": 0.07841955285820287
+   },
+   "FCNTX": {
+    "beta_1": 0.9948079730334877,
+    "beta_2": 1.0388310208015166,
+    "p": 0.749738927635216
+   },
+   "VZ": {
+    "beta_1": 0.412542142840763,
+    "beta_2": 0.32654528358819124,
+    "p": 0.5407533394190177
+   }
+  },
+  "chow_ex_crash": {
+   "n": 20,
+   "n_reject": 6,
+   "rejected": [
+    "XOM",
+    "HON",
+    "NEE",
+    "DUK",
+    "O",
+    "VFIAX"
+   ],
+   "expected": 1.0,
+   "binomial_p": 0.0003292943245282766,
+   "n_months_dropped": 3,
+   "by_asset": {
+    "AAPL": {
+     "beta_1": 1.428441040323514,
+     "p": 0.18711467040590202
+    },
+    "MSFT": {
+     "beta_1": 0.921535792523868,
+     "p": 0.42266009773451524
+    },
+    "GOOGL": {
+     "beta_1": 0.9392870626533487,
+     "p": 0.5330297790062499
+    },
+    "AMZN": {
+     "beta_1": 1.3817469269514735,
+     "p": 0.536506026407149
+    },
+    "JPM": {
+     "beta_1": 1.197164850660797,
+     "p": 0.8370228833894999
+    },
+    "BAC": {
+     "beta_1": 1.6020360628882955,
+     "p": 0.5343579756503264
+    },
+    "XOM": {
+     "beta_1": 1.09184032455408,
+     "p": 0.008288584632267827
+    },
+    "CVX": {
+     "beta_1": 1.0766402853610326,
+     "p": 0.31596687240380683
+    },
+    "JNJ": {
+     "beta_1": 0.6851249784961427,
+     "p": 0.20769767243110832
+    },
+    "UNH": {
+     "beta_1": 0.7426560748310511,
+     "p": 0.31878816638945967
+    },
+    "PG": {
+     "beta_1": 0.2770925632207518,
+     "p": 0.3641320552116333
+    },
+    "KO": {
+     "beta_1": 0.4141480592860105,
+     "p": 0.849378336393954
+    },
+    "HON": {
+     "beta_1": 1.2357257421646524,
+     "p": 0.04255148177387335
+    },
+    "NEE": {
+     "beta_1": 0.11695730121490376,
+     "p": 0.014055511631261257
+    },
+    "DUK": {
+     "beta_1": -0.02086786274192603,
+     "p": 0.0463400350829172
+    },
+    "O": {
+     "beta_1": 0.14037058623146778,
+     "p": 0.010509180212854387
+    },
+    "PLD": {
+     "beta_1": 0.8528566584276894,
+     "p": 0.06855881501938756
+    },
+    "VFIAX": {
+     "beta_1": 1.0034532617087593,
+     "p": 0.03570608983078166
+    },
+    "FCNTX": {
+     "beta_1": 1.0343876957231786,
+     "p": 0.9982517271125972
+    },
+    "VZ": {
+     "beta_1": 0.3703580172658347,
+     "p": 0.5818338460973698
+    }
+   }
+  }
+ },
+ "claims": {
+  "c1_bp_is_luck": {
+   "holds": true,
+   "value": "3 of 20, p = 0.08",
+   "text": "the number of Breusch-Pagan rejections at 5% across 20 assets is no more than luck allows",
+   "blind": false
+  },
+  "c2_white_is_luck": {
+   "holds": true,
+   "value": "2 of 20, p = 0.26",
+   "text": "the number of White-test rejections at 5% is no more than luck allows",
+   "blind": true
+  },
+  "c3_bg_is_luck": {
+   "holds": true,
+   "value": "0 of 20, p = 1.00",
+   "text": "the number of Breusch-Godfrey (12 lags) rejections at 5% is no more than luck allows",
+   "blind": true
+  },
+  "c4_reset_is_luck": {
+   "holds": true,
+   "value": "2 of 20, p = 0.26",
+   "text": "the number of RESET rejections at 5% is no more than luck allows",
+   "blind": true
+  },
+  "c5_bootstrap_se_close": {
+   "holds": true,
+   "value": "median ratio 1.01",
+   "text": "the median ratio of the bootstrap standard error of beta to the OLS one lies in the band",
+   "blind": true
+  },
+  "c6_chow_unstable": {
+   "holds": true,
+   "value": "4 of 20, p = 0.016",
+   "text": "the Chow test rejects equal alpha and beta in 2016-2020 and 2021-2025 for more assets than luck allows",
+   "blind": true
+  },
+  "c7_beta_toward_one": {
+   "holds": true,
+   "value": "slope 0.48",
+   "text": "regressing 2021-2025 betas on 2016-2020 betas gives a slope between 0 and 1 (Blume, 1971)",
+   "blind": true
+  },
+  "c8_ff3_explains_more": {
+   "holds": true,
+   "value": "median adjusted R2 0.41 against 0.35",
+   "text": "the median adjusted R-squared is higher under the three-factor model than under the market model",
+   "blind": false
+  }
+ },
+ "n_claims": 8,
+ "n_claims_hold": 8,
+ "n_blind": 6,
+ "n_blind_hold": 6,
+ "tables": {
+  "matrix_2x5": {
+   "columns": [
+    "",
+    "AAPL",
+    "JPM",
+    "XOM",
+    "JNJ",
+    "KO"
+   ],
+   "rows": [
+    {
+     "": "Alpha",
+     "AAPL": "0.00176",
+     "JPM": "0.00727",
+     "XOM": "0.01788",
+     "JNJ": "0.00214",
+     "KO": "0.00138"
+    },
+    {
+     "": "Beta",
+     "AAPL": "1.0951",
+     "JPM": "1.0666",
+     "XOM": "0.3914",
+     "JNJ": "0.3420",
+     "KO": "0.3902"
+    }
+   ]
+  },
+  "anova": {
+   "columns": [
+    "Ticker",
+    "SS model",
+    "SS residual",
+    "df",
+    "F",
+    "p-value",
+    "R2"
+   ],
+   "rows": [
+    {
+     "Ticker": "AAPL",
+     "SS model": "0.1333",
+     "SS residual": "0.1615",
+     "df": "1, 58",
+     "F": "47.9",
+     "p-value": "4e-09",
+     "R2": "0.45"
+    },
+    {
+     "Ticker": "JPM",
+     "SS model": "0.1265",
+     "SS residual": "0.1528",
+     "df": "1, 58",
+     "F": "48.0",
+     "p-value": "3.9e-09",
+     "R2": "0.45"
+    },
+    {
+     "Ticker": "XOM",
+     "SS model": "0.0170",
+     "SS residual": "0.3428",
+     "df": "1, 58",
+     "F": "2.9",
+     "p-value": "0.095",
+     "R2": "0.05"
+    },
+    {
+     "Ticker": "JNJ",
+     "SS model": "0.0130",
+     "SS residual": "0.1173",
+     "df": "1, 58",
+     "F": "6.4",
+     "p-value": "0.014",
+     "R2": "0.10"
+    },
+    {
+     "Ticker": "KO",
+     "SS model": "0.0169",
+     "SS residual": "0.1230",
+     "df": "1, 58",
+     "F": "8.0",
+     "p-value": "0.0065",
+     "R2": "0.12"
+    }
+   ]
+  },
+  "diag_counts": {
+   "columns": [
+    "Test",
+    "What it checks",
+    "Rejections at 5%",
+    "Assets",
+    "Expected by luck",
+    "Binomial p"
+   ],
+   "rows": [
+    {
+     "Test": "Breusch-Pagan",
+     "What it checks": "constant variance (linear in the market)",
+     "Rejections at 5%": 3,
+     "Assets": "MSFT, AMZN, O",
+     "Expected by luck": "1",
+     "Binomial p": "0.08"
+    },
+    {
+     "Test": "White",
+     "What it checks": "constant variance (any form)",
+     "Rejections at 5%": 2,
+     "Assets": "AMZN, O",
+     "Expected by luck": "1",
+     "Binomial p": "0.26"
+    },
+    {
+     "Test": "Durbin-Watson",
+     "What it checks": "no first-order autocorrelation",
+     "Rejections at 5%": 2,
+     "Assets": "AAPL, O",
+     "Expected by luck": "1",
+     "Binomial p": "0.26"
+    },
+    {
+     "Test": "Breusch-Godfrey (12)",
+     "What it checks": "no autocorrelation up to 12 lags",
+     "Rejections at 5%": 0,
+     "Assets": "none",
+     "Expected by luck": "1",
+     "Binomial p": "1.00"
+    },
+    {
+     "Test": "Jarque-Bera",
+     "What it checks": "normal residuals",
+     "Rejections at 5%": 6,
+     "Assets": "BAC, XOM, UNH, HON, PLD, VFIAX",
+     "Expected by luck": "1",
+     "Binomial p": "0.00"
+    },
+    {
+     "Test": "RESET",
+     "What it checks": "linear functional form",
+     "Rejections at 5%": 2,
+     "Assets": "GOOGL, HON",
+     "Expected by luck": "1",
+     "Binomial p": "0.26"
+    }
+   ]
+  },
+  "bootstrap": {
+   "columns": [
+    "Ticker",
+    "OLS beta",
+    "10-iteration average",
+    "95% of 10-iteration averages",
+    "Bootstrap s.e.",
+    "OLS s.e.",
+    "95% bootstrap interval"
+   ],
+   "rows": [
+    {
+     "Ticker": "AAPL",
+     "OLS beta": "1.095",
+     "10-iteration average": "1.108",
+     "95% of 10-iteration averages": "1.005 to 1.172",
+     "Bootstrap s.e.": "0.136",
+     "OLS s.e.": "0.158",
+     "95% bootstrap interval": "0.80 to 1.33"
+    },
+    {
+     "Ticker": "JPM",
+     "OLS beta": "1.067",
+     "10-iteration average": "1.002",
+     "95% of 10-iteration averages": "0.973 to 1.151",
+     "Bootstrap s.e.": "0.148",
+     "OLS s.e.": "0.154",
+     "95% bootstrap interval": "0.77 to 1.35"
+    },
+    {
+     "Ticker": "XOM",
+     "OLS beta": "0.391",
+     "10-iteration average": "0.394",
+     "95% of 10-iteration averages": "0.214 to 0.551",
+     "Bootstrap s.e.": "0.260",
+     "OLS s.e.": "0.231",
+     "95% bootstrap interval": "-0.13 to 0.90"
+    },
+    {
+     "Ticker": "JNJ",
+     "OLS beta": "0.342",
+     "10-iteration average": "0.367",
+     "95% of 10-iteration averages": "0.273 to 0.434",
+     "Bootstrap s.e.": "0.127",
+     "OLS s.e.": "0.135",
+     "95% bootstrap interval": "0.12 to 0.61"
+    },
+    {
+     "Ticker": "KO",
+     "OLS beta": "0.390",
+     "10-iteration average": "0.415",
+     "95% of 10-iteration averages": "0.309 to 0.476",
+     "Bootstrap s.e.": "0.132",
+     "OLS s.e.": "0.138",
+     "95% bootstrap interval": "0.14 to 0.66"
+    }
+   ]
+  },
+  "matrix_4x5": {
+   "columns": [
+    "",
+    "AAPL",
+    "JPM",
+    "XOM",
+    "JNJ",
+    "KO"
+   ],
+   "rows": [
+    {
+     "": "Alpha",
+     "AAPL": "0.0060",
+     "JPM": "0.0028",
+     "XOM": "0.0076",
+     "JNJ": "-0.0019",
+     "KO": "-0.0053"
+    },
+    {
+     "": "Beta",
+     "AAPL": "0.9986",
+     "JPM": "1.1731",
+     "XOM": "0.5781",
+     "JNJ": "0.3913",
+     "KO": "0.4844"
+    },
+    {
+     "": "Size",
+     "AAPL": "-0.0136",
+     "JPM": "0.1404",
+     "XOM": "-0.2372",
+     "JNJ": "-0.2341",
+     "KO": "-0.7618"
+    },
+    {
+     "": "Value",
+     "AAPL": "-0.3531",
+     "JPM": "0.7486",
+     "XOM": "1.1215",
+     "JNJ": "0.4045",
+     "KO": "0.3664"
+    }
+   ]
+  },
+  "chow": {
+   "columns": [
+    "Asset",
+    "Beta 2016-2020",
+    "Beta 2021-2025",
+    "Chow F",
+    "p-value",
+    "Verdict at 5%"
+   ],
+   "rows": [
+    {
+     "Asset": "AAPL",
+     "Beta 2016-2020": "1.28",
+     "Beta 2021-2025": "1.10",
+     "Chow F": "1.39",
+     "p-value": "0.253",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "MSFT",
+     "Beta 2016-2020": "0.82",
+     "Beta 2021-2025": "1.08",
+     "Chow F": "1.93",
+     "p-value": "0.150",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "GOOGL",
+     "Beta 2016-2020": "0.99",
+     "Beta 2021-2025": "1.08",
+     "Chow F": "0.54",
+     "p-value": "0.585",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "AMZN",
+     "Beta 2016-2020": "1.19",
+     "Beta 2021-2025": "1.36",
+     "Chow F": "1.42",
+     "p-value": "0.245",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "JPM",
+     "Beta 2016-2020": "1.23",
+     "Beta 2021-2025": "1.07",
+     "Chow F": "0.49",
+     "p-value": "0.617",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "BAC",
+     "Beta 2016-2020": "1.59",
+     "Beta 2021-2025": "1.30",
+     "Chow F": "0.73",
+     "p-value": "0.483",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "XOM",
+     "Beta 2016-2020": "1.37",
+     "Beta 2021-2025": "0.39",
+     "Chow F": "9.39",
+     "p-value": "0.000",
+     "Verdict at 5%": "changed"
+    },
+    {
+     "Asset": "CVX",
+     "Beta 2016-2020": "1.33",
+     "Beta 2021-2025": "0.72",
+     "Chow F": "3.08",
+     "p-value": "0.050",
+     "Verdict at 5%": "changed"
+    },
+    {
+     "Asset": "JNJ",
+     "Beta 2016-2020": "0.70",
+     "Beta 2021-2025": "0.34",
+     "Chow F": "2.22",
+     "p-value": "0.114",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "UNH",
+     "Beta 2016-2020": "0.75",
+     "Beta 2021-2025": "0.43",
+     "Chow F": "1.47",
+     "p-value": "0.234",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "PG",
+     "Beta 2016-2020": "0.38",
+     "Beta 2021-2025": "0.39",
+     "Chow F": "0.76",
+     "p-value": "0.469",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "KO",
+     "Beta 2016-2020": "0.58",
+     "Beta 2021-2025": "0.39",
+     "Chow F": "0.61",
+     "p-value": "0.543",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "HON",
+     "Beta 2016-2020": "1.13",
+     "Beta 2021-2025": "0.96",
+     "Chow F": "2.15",
+     "p-value": "0.121",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "NEE",
+     "Beta 2016-2020": "0.16",
+     "Beta 2021-2025": "0.74",
+     "Chow F": "4.29",
+     "p-value": "0.016",
+     "Verdict at 5%": "changed"
+    },
+    {
+     "Asset": "DUK",
+     "Beta 2016-2020": "0.23",
+     "Beta 2021-2025": "0.50",
+     "Chow F": "1.03",
+     "p-value": "0.361",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "O",
+     "Beta 2016-2020": "0.64",
+     "Beta 2021-2025": "0.81",
+     "Chow F": "0.38",
+     "p-value": "0.688",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "PLD",
+     "Beta 2016-2020": "0.80",
+     "Beta 2021-2025": "1.42",
+     "Chow F": "4.25",
+     "p-value": "0.017",
+     "Verdict at 5%": "changed"
+    },
+    {
+     "Asset": "VFIAX",
+     "Beta 2016-2020": "1.00",
+     "Beta 2021-2025": "1.00",
+     "Chow F": "2.60",
+     "p-value": "0.078",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "FCNTX",
+     "Beta 2016-2020": "0.99",
+     "Beta 2021-2025": "1.04",
+     "Chow F": "0.29",
+     "p-value": "0.750",
+     "Verdict at 5%": "no evidence of change"
+    },
+    {
+     "Asset": "VZ",
+     "Beta 2016-2020": "0.41",
+     "Beta 2021-2025": "0.33",
+     "Chow F": "0.62",
+     "p-value": "0.541",
+     "Verdict at 5%": "no evidence of change"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Blind?",
+    "Result",
+    "Holds?"
+   ],
+   "rows": [
+    {
+     "Claim": "the number of Breusch-Pagan rejections at 5% across 20 assets is no more than luck allows",
+     "Blind?": "no (seen in the R run)",
+     "Result": "3 of 20, p = 0.08",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the number of White-test rejections at 5% is no more than luck allows",
+     "Blind?": "yes",
+     "Result": "2 of 20, p = 0.26",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the number of Breusch-Godfrey (12 lags) rejections at 5% is no more than luck allows",
+     "Blind?": "yes",
+     "Result": "0 of 20, p = 1.00",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the number of RESET rejections at 5% is no more than luck allows",
+     "Blind?": "yes",
+     "Result": "2 of 20, p = 0.26",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the median ratio of the bootstrap standard error of beta to the OLS one lies in the band",
+     "Blind?": "yes",
+     "Result": "median ratio 1.01",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the Chow test rejects equal alpha and beta in 2016-2020 and 2021-2025 for more assets than luck allows",
+     "Blind?": "yes",
+     "Result": "4 of 20, p = 0.016",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "regressing 2021-2025 betas on 2016-2020 betas gives a slope between 0 and 1 (Blume, 1971)",
+     "Blind?": "yes",
+     "Result": "slope 0.48",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the median adjusted R-squared is higher under the three-factor model than under the market model",
+     "Blind?": "no (seen in the R run)",
+     "Result": "median adjusted R2 0.41 against 0.35",
+     "Holds?": "yes"
+    }
+   ]
+  }
+ },
+ "run_seconds": 1.5
+}

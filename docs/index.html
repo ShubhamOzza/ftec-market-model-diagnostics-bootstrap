@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the market model hold up for 20 diversified assets?</title>
+<meta name="description" content="The market model for 20 diversified assets: ANOVA, every CLRM diagnostic test against a luck baseline, robust standard errors, the bootstrap, the Fama-French three-factor model and a Chow test of beta stability.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Does the market model hold up for 20 diversified assets?</h1>
+    <p class="lead">Market-model regressions for 18 stocks and two mutual funds, 2021-01 to
+      2025-12: the ANOVA, six diagnostic tests read against luck, robust standard errors,
+      the bootstrap, the Fama-French three-factor model, and a test of whether beta stayed the same since 2016-2020.
+      A Finance with R homework, rebuilt from my first R version.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-market-model-diagnostics-bootstrap">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-market-model-diagnostics-bootstrap/blob/main/notebooks/Market_Model_Diagnostics.ipynb">Read the notebook</a>
+    </div>
+    <div class="meta">Shubham Oza · MS FinTech, UT Dallas · data: Yahoo Finance and Ken French's data library</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#diagnostics">Diagnostics</a><a href="#bootstrap">Bootstrap</a>
+  <a href="#ff3">Three factors</a><a href="#stability">Beta stability</a><a href="#claims">Claims</a>
+  <a href="#limits">Limits</a><a href="#references">References</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>A fair model, except for the tails and the drift in beta</h2>
+  <p class="sub">Each asset's monthly excess return is regressed on the excess return of the S&amp;P 500 total-return
+    index. The slope is beta, the intercept alpha. The brief's 2x5 matrix shows five of the 20 assets.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">36%</div><div class="l">median share of variance the market explains</div><div class="s">from 5% (UNH) to almost all of it for the index fund</div></div>
+    <div class="stat"><div class="n">6 of 20</div><div class="l">assets with non-normal residuals</div><div class="s">Jarque-Bera at 5%; luck gives about 1</div></div>
+    <div class="stat"><div class="n">0.48</div><div class="l">slope of new beta on old beta</div><div class="s">across the 20 assets; 1 would mean betas stay put</div></div>
+  </div>
+  <div class="scroll"><table><thead><tr><th></th><th>AAPL</th><th>JPM</th><th>XOM</th><th>JNJ</th><th>KO</th></tr></thead><tbody><tr><td>Alpha</td><td>0.00176</td><td>0.00727</td><td>0.01788</td><td>0.00214</td><td>0.00138</td></tr><tr><td>Beta</td><td>1.0951</td><td>1.0666</td><td>0.3914</td><td>0.3420</td><td>0.3902</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Ticker</th><th>SS model</th><th>SS residual</th><th>df</th><th>F</th><th>p-value</th><th>R2</th></tr></thead><tbody><tr><td>AAPL</td><td>0.1333</td><td>0.1615</td><td>1, 58</td><td>47.9</td><td>4e-09</td><td>0.45</td></tr><tr><td>JPM</td><td>0.1265</td><td>0.1528</td><td>1, 58</td><td>48.0</td><td>3.9e-09</td><td>0.45</td></tr><tr><td>XOM</td><td>0.0170</td><td>0.3428</td><td>1, 58</td><td>2.9</td><td>0.095</td><td>0.05</td></tr><tr><td>JNJ</td><td>0.0130</td><td>0.1173</td><td>1, 58</td><td>6.4</td><td>0.014</td><td>0.10</td></tr><tr><td>KO</td><td>0.0169</td><td>0.1230</td><td>1, 58</td><td>8.0</td><td>0.0065</td><td>0.12</td></tr></tbody></table></div>
+</section>
+<section id="diagnostics">
+  <h2>Six tests, read against luck</h2>
+  <p class="sub">With 20 assets and a 5% level each test rejects for about one asset even when every assumption holds.
+    Breusch-Pagan rejects for 3, White for 2,
+    Durbin-Watson for 2, Breusch-Godfrey for 0 and
+    RESET for 2, none of them more than luck. Jarque-Bera rejects for
+    6. White and Newey-West standard errors change no alpha verdict.</p>
+  <div class="scroll"><table><thead><tr><th>Test</th><th>What it checks</th><th>Rejections at 5%</th><th>Assets</th><th>Expected by luck</th><th>Binomial p</th></tr></thead><tbody><tr><td>Breusch-Pagan</td><td>constant variance (linear in the market)</td><td>3</td><td>MSFT, AMZN, O</td><td>1</td><td>0.08</td></tr><tr><td>White</td><td>constant variance (any form)</td><td>2</td><td>AMZN, O</td><td>1</td><td>0.26</td></tr><tr><td>Durbin-Watson</td><td>no first-order autocorrelation</td><td>2</td><td>AAPL, O</td><td>1</td><td>0.26</td></tr><tr><td>Breusch-Godfrey (12)</td><td>no autocorrelation up to 12 lags</td><td>0</td><td>none</td><td>1</td><td>1.00</td></tr><tr><td>Jarque-Bera</td><td>normal residuals</td><td>6</td><td>BAC, XOM, UNH, HON, PLD, VFIAX</td><td>1</td><td>0.00</td></tr><tr><td>RESET</td><td>linear functional form</td><td>2</td><td>GOOGL, HON</td><td>1</td><td>0.26</td></tr></tbody></table></div>
+  <figure><img src="figures/fig2_diagnostic_pvalues.png" alt="Heatmap of diagnostic test p-values for 20 assets">
+    <figcaption>Each p-value tests the assumption holding. Outlined cells reject at 5%.</figcaption></figure>
+  <figure><img src="figures/fig1_residual_plots.png" alt="Residual, time and Q-Q plots for five stocks">
+    <figcaption>Homework step 3. XOM's largest residuals sit above the Q-Q line.</figcaption></figure>
+</section>
+<section id="bootstrap">
+  <h2>The 10-iteration bootstrap has noise of its own</h2>
+  <p class="sub">The brief resamples months 10 times and averages beta. Rerun many times, that average moves by about
+    0.05 (green band), close to the 1/sqrt(10) of the bootstrap standard error
+    that theory predicts. With 2,000 draws the bootstrap standard error is a median
+    1.01 times the OLS one.</p>
+  <div class="scroll"><table><thead><tr><th>Ticker</th><th>OLS beta</th><th>10-iteration average</th><th>95% of 10-iteration averages</th><th>Bootstrap s.e.</th><th>OLS s.e.</th><th>95% bootstrap interval</th></tr></thead><tbody><tr><td>AAPL</td><td>1.095</td><td>1.108</td><td>1.005 to 1.172</td><td>0.136</td><td>0.158</td><td>0.80 to 1.33</td></tr><tr><td>JPM</td><td>1.067</td><td>1.002</td><td>0.973 to 1.151</td><td>0.148</td><td>0.154</td><td>0.77 to 1.35</td></tr><tr><td>XOM</td><td>0.391</td><td>0.394</td><td>0.214 to 0.551</td><td>0.260</td><td>0.231</td><td>-0.13 to 0.90</td></tr><tr><td>JNJ</td><td>0.342</td><td>0.367</td><td>0.273 to 0.434</td><td>0.127</td><td>0.135</td><td>0.12 to 0.61</td></tr><tr><td>KO</td><td>0.390</td><td>0.415</td><td>0.309 to 0.476</td><td>0.132</td><td>0.138</td><td>0.14 to 0.66</td></tr></tbody></table></div>
+  <figure><img src="figures/fig3_bootstrap_beta.png" alt="Bootstrap distributions of beta for five stocks"></figure>
+</section>
+<section id="ff3">
+  <h2>Size and value loadings</h2>
+  <p class="sub">The Fama-French three-factor model adds SMB (small minus big) and HML (value minus growth). The value
+    loading is significant for 15 of 20 assets, size for
+    7, and the median adjusted R-squared rises from
+    0.35 to 0.41.</p>
+  <div class="scroll"><table><thead><tr><th></th><th>AAPL</th><th>JPM</th><th>XOM</th><th>JNJ</th><th>KO</th></tr></thead><tbody><tr><td>Alpha</td><td>0.0060</td><td>0.0028</td><td>0.0076</td><td>-0.0019</td><td>-0.0053</td></tr><tr><td>Beta</td><td>0.9986</td><td>1.1731</td><td>0.5781</td><td>0.3913</td><td>0.4844</td></tr><tr><td>Size</td><td>-0.0136</td><td>0.1404</td><td>-0.2372</td><td>-0.2341</td><td>-0.7618</td></tr><tr><td>Value</td><td>-0.3531</td><td>0.7486</td><td>1.1215</td><td>0.4045</td><td>0.3664</td></tr></tbody></table></div>
+  <figure><img src="figures/fig5_ff3_loadings.png" alt="Beta, size and value loadings for five stocks"></figure>
+</section>
+<section id="stability">
+  <h2>Beta does not stay put</h2>
+  <p class="sub">The Chow test finds a change in alpha and beta between 2016-2020 and 2021-2025 for
+    4 assets (XOM, CVX,
+    NEE, PLD), against 1 by luck (binomial p =
+    0.016). Leaving out the 2020 crash months, a check added after the results,
+    gives 6. 11 of 20 betas moved
+    toward one, as Blume (1971) found.</p>
+  <figure><img src="figures/fig4_beta_stability.png" alt="Beta in 2016-2020 against beta in 2021-2025"></figure>
+</section>
+<section id="claims">
+  <h2>Claims written down first</h2>
+  <p class="sub">8 of 8 hold, 6 of the
+    6 blind ones. "Blind" means my first R version had not already shown me the answer.</p>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Blind?</th><th>Result</th><th>Holds?</th></tr></thead><tbody><tr><td>the number of Breusch-Pagan rejections at 5% across 20 assets is no more than luck allows</td><td>no (seen in the R run)</td><td>3 of 20, p = 0.08</td><td>yes</td></tr><tr><td>the number of White-test rejections at 5% is no more than luck allows</td><td>yes</td><td>2 of 20, p = 0.26</td><td>yes</td></tr><tr><td>the number of Breusch-Godfrey (12 lags) rejections at 5% is no more than luck allows</td><td>yes</td><td>0 of 20, p = 1.00</td><td>yes</td></tr><tr><td>the number of RESET rejections at 5% is no more than luck allows</td><td>yes</td><td>2 of 20, p = 0.26</td><td>yes</td></tr><tr><td>the median ratio of the bootstrap standard error of beta to the OLS one lies in the band</td><td>yes</td><td>median ratio 1.01</td><td>yes</td></tr><tr><td>the Chow test rejects equal alpha and beta in 2016-2020 and 2021-2025 for more assets than luck allows</td><td>yes</td><td>4 of 20, p = 0.016</td><td>yes</td></tr><tr><td>regressing 2021-2025 betas on 2016-2020 betas gives a slope between 0 and 1 (Blume, 1971)</td><td>yes</td><td>slope 0.48</td><td>yes</td></tr><tr><td>the median adjusted R-squared is higher under the three-factor model than under the market model</td><td>no (seen in the R run)</td><td>median adjusted R2 0.41 against 0.35</td><td>yes</td></tr></tbody></table></div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <p class="sub">Sixty months per period give Jarque-Bera and Breusch-Godfrey little power. The binomial luck test
+    treats the 20 assets as independent, and their returns are correlated, so its p-values are too small. The Chow test
+    assumes equal error variance in both periods. The 20 names were picked by hand.</p>
+</section>
+<section id="references">
+  <h2>References</h2>
+  <p class="sub">Blume (1971), Journal of Finance 26(1). Breusch and Pagan (1979), Econometrica 47(5). Chow (1960),
+    Econometrica 28(3). Fama and French (1993), Journal of Financial Economics 33(1). Jarque and Bera (1987),
+    International Statistical Review 55(2). Ramsey (1969), Journal of the Royal Statistical Society B 31(2). White (1980),
+    Econometrica 48(4). The full list is in the notebook.</p>
+</section>
+</main>
+<footer><div class="wrap">Every number on this page is rendered from reports/results.json. Shubham Oza, MS FinTech, UT Dallas.</div></footer>
+</body>
+</html>
