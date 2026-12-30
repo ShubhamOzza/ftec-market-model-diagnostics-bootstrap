@@ -1,0 +1,105 @@
+# Market model, ANOVA, diagnostics, bootstrap and the three-factor model for 20 assets (Homework 3).
+#
+# Two kinds of settings live here.
+# 1. The homework's inputs (universe, the 5-ticker matrices, period, 10 bootstrap iterations, 5% level). The homework
+#    was already submitted, so these are recorded after submission. They are not pre-registered.
+# 2. The extension under `extension` and `claims`, written and committed before any of it was run.
+
+data:
+  source_prices: Yahoo Finance via yfinance (monthly bars, prices adjusted for splits and dividends)
+  french_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/
+  french_files:
+    ff3: F-F_Research_Data_Factors_CSV.zip
+  refresh: false
+
+universe:                   # the same 20 assets as Homework 2
+  AAPL: Technology
+  MSFT: Technology
+  GOOGL: Technology
+  AMZN: Consumer discretionary
+  JPM: Financials
+  BAC: Financials
+  XOM: Energy
+  CVX: Energy
+  JNJ: Healthcare
+  UNH: Healthcare
+  PG: Consumer staples
+  KO: Consumer staples
+  HON: Industrials
+  NEE: Utilities
+  DUK: Utilities
+  O: REIT
+  PLD: REIT
+  VFIAX: Index mutual fund
+  FCNTX: Active mutual fund
+  VZ: Telecom
+
+matrix_tickers: [AAPL, JPM, XOM, JNJ, KO]   # the brief's 2x5 and 4x5 matrices; one large cap from five sectors
+
+market:
+  price_index: ^GSPC
+  total_return_index: ^SP500TR   # used for the market model: asset prices include dividends, so the market must too
+
+periods:
+  main: {start: 2021-01, end: 2025-12}
+  earlier: {start: 2016-01, end: 2020-12}    # used only for the stability tests of the extension
+
+model:
+  form: excess                 # r_i - rf = alpha + beta (r_m - rf) + e, as in the first version
+  alpha_level: 0.05
+
+bootstrap:
+  homework_iterations: 10      # the brief: resample, refit, repeat 10 times, average
+  homework_seed: 20260301
+  full_iterations: 2000        # the extension: enough draws for a standard error and a percentile interval
+  monte_carlo_repeats: 1000    # how much a 10-iteration average moves from one run to the next
+  seed: 20261230
+
+# ---------------- pre-registered extension (written before running any of it) ----------------
+
+extension:
+  tests: [breusch_pagan, white, durbin_watson, breusch_godfrey, jarque_bera, reset, chow]
+  breusch_godfrey_lags: 12     # a year of monthly lags
+  reset_power: 3               # fitted^2 and fitted^3, Ramsey (1969)
+  durbin_watson_sims: 20000    # exact DW p-value by simulation with the regressors fixed (normal errors)
+  remedies: [white_hc3, newey_west]
+  newey_west_lags: auto
+
+# blind: false means my first R version had already shown me the answer for 2021-2025.
+claims:
+  c1_bp_is_luck:
+    text: the number of Breusch-Pagan rejections at 5% across 20 assets is no more than luck allows
+    binomial_p_min: 0.05       # one-sided binomial test, p0 = 0.05
+    blind: false               # the R run rejected for 3 of 20
+  c2_white_is_luck:
+    text: the number of White-test rejections at 5% is no more than luck allows
+    binomial_p_min: 0.05
+    blind: true
+  c3_bg_is_luck:
+    text: the number of Breusch-Godfrey (12 lags) rejections at 5% is no more than luck allows
+    binomial_p_min: 0.05
+    blind: true                # the R run had Durbin-Watson only (3 of 20)
+  c4_reset_is_luck:
+    text: the number of RESET rejections at 5% is no more than luck allows
+    binomial_p_min: 0.05
+    blind: true
+  c5_bootstrap_se_close:
+    text: the median ratio of the bootstrap standard error of beta to the OLS one lies in the band
+    band: [0.75, 1.25]
+    blind: true
+  c6_chow_unstable:
+    text: the Chow test rejects equal alpha and beta in 2016-2020 and 2021-2025 for more assets than luck allows
+    binomial_p_max: 0.05
+    blind: true                # partly: Homework 2's rebuild showed five-factor alphas do not persist; betas never compared
+  c7_beta_toward_one:
+    text: regressing 2021-2025 betas on 2016-2020 betas gives a slope between 0 and 1 (Blume, 1971)
+    blind: true
+  c8_ff3_explains_more:
+    text: the median adjusted R-squared is higher under the three-factor model than under the market model
+    blind: false               # the R run printed both
+
+checks:
+  r_crosscheck_tolerance: 1.0e-4
+
+figures:
+  dpi: 150
